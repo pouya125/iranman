@@ -1,1 +1,1 @@
-# Fire Shiraz Volunteer API\n\nAPI امن برای سامانه مشارکت‌های مردمی آتش‌نشانی شیراز.\n\nCORS hardening validated.\n
+# Fire Shiraz Volunteer API\n\nAPI امن برای سامانه مشارکت‌های مردمی آتش‌نشانی شیراز.\n\nCORS hardening validated.\n\nSyntax fixed.\n
