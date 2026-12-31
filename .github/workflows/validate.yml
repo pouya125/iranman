@@ -18,3 +18,5 @@ jobs:
       - run: npx prisma generate
       - run: npm run check
       - run: npx prisma validate
+        env:
+          DATABASE_URL: postgresql://user:pass@localhost:5432/fire_shiraz
