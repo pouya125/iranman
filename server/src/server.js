@@ -14,7 +14,7 @@ const app=express(), prisma=new PrismaClient();
 const PORT=Number(process.env.PORT||4000), JWT_SECRET=process.env.JWT_SECRET;
 if(!JWT_SECRET) console.warn('JWT_SECRET is not configured');
 app.use(helmet({crossOriginResourcePolicy:false}));
-app.use(cors({origin:process.env.FRONTEND_ORIGIN?.split(',').map(x=>x.trim())||true,credentials:true}));
+const allowedOrigins=(process.env.FRONTEND_ORIGIN||'').split(',').map(x=>x.trim()).filter(Boolean);\napp.use(cors({origin:(origin,cb)=>{if(!origin||allowedOrigins.includes(origin))return cb(null,true);cb(new Error('CORS origin not allowed'))},credentials:true}));
 app.use(express.json({limit:'100kb'})); app.use(cookieParser());
 app.use(rateLimit({windowMs:15*60*1000,max:300,standardHeaders:true,legacyHeaders:false}));
 const idSchema=z.string().regex(/^\d{10}$/,'کد ملی باید ۱۰ رقم باشد');
